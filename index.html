@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Startup Planner</h1>
+        <p class="site-description">Startup Planner est un outil complet pour gérer vos projets d'entrepreneuriat et simuler des plans d'affaires. Organisez vos idées, suivez leur progression et utilisez notre simulateur pour évaluer la viabilité de vos projets.</p>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('projects')">Gestion Projets</button>
+            <button class="tab-btn" onclick="showTab('simulator')">Simulateur</button>
+        </div>
+
+        <div id="projects-tab" class="tab-content">
+            <form id="projectForm">
+                <input type="text" id="projectName" placeholder="Nom du projet" required>
+                <textarea id="projectDesc" placeholder="Description du projet" required></textarea>
+                <select id="projectCategory" required>
+                    <option value="Idée">Idée</option>
+                    <option value="En développement">En développement</option>
+                    <option value="Lancé">Lancé</option>
+                </select>
+                <button type="submit"><i class="fas fa-plus"></i> Ajouter Projet</button>
+            </form>
+            <div class="search-export">
+                <input type="text" id="searchInput" placeholder="Rechercher un projet...">
+                <button id="exportBtn"><i class="fas fa-download"></i> Exporter en JSON</button>
+            </div>
+            <div id="projectList"></div>
+        </div>
+
+        <div id="simulator-tab" class="tab-content" style="display: none;">
+            <h2>Simulateur de Projet d'Entrepreneuriat</h2>
+            <form id="simulatorForm">
+                <select id="domainSelect" required>
+                    <option value="">Choisir un domaine</option>
+                    <option value="Mode">Mode</option>
+                    <option value="Cosmétique">Cosmétique</option>
+                    <option value="Food">Food</option>
+                    <option value="Services">Services</option>
+                    <option value="Littérature / Art">Littérature / Art</option>
+                    <option value="Tech simple">Tech simple</option>
+                    <option value="Commerce">Commerce</option>
+                </select>
+                <input type="number" id="capitalInput" placeholder="Capital de départ (FCFA)" min="0" required>
+                <input type="number" id="durationInput" placeholder="Durée du projet (mois)" min="1" required>
+                <select id="objectiveSelect" required>
+                    <option value="">Type d'objectif</option>
+                    <option value="rentable">Rentable</option>
+                    <option value="visibilité">Visibilité</option>
+                    <option value="lancement">Lancement</option>
+                    <option value="test">Test</option>
+                </select>
+                <button type="submit"><i class="fas fa-calculator"></i> Générer le Plan</button>
+            </form>
+            <div id="simulationResult"></div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Startup Planner. Tous droits réservés. | <a href="#" id="aboutLink">À propos</a> | <a href="#" id="contactLink">Contact</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

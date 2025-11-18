@@ -14,6 +14,7 @@
         <div class="tabs">
             <button class="tab-btn active" onclick="showTab('projects')">Gestion Projets</button>
             <button class="tab-btn" onclick="showTab('simulator')">Simulateur</button>
+            <button id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> Mode Sombre</button>
         </div>
 
         <div id="projects-tab" class="tab-content">
@@ -37,6 +38,7 @@
         <div id="simulator-tab" class="tab-content" style="display: none;">
             <h2>Simulateur de Projet d'Entrepreneuriat</h2>
             <form id="simulatorForm">
+                <input type="text" id="simulatorProjectName" placeholder="Nom du projet (optionnel)">
                 <select id="domainSelect" required>
                     <option value="">Choisir un domaine</option>
                     <option value="Mode">Mode</option>
@@ -56,13 +58,19 @@
                     <option value="lancement">Lancement</option>
                     <option value="test">Test</option>
                 </select>
+                <!-- Toggle pour utiliser l'IA (ajoute ceci avant le bouton de génération) -->
+                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                  <input type="checkbox" id="useAiCheckbox"> Utiliser l'IA pour un plan avancé (nécessite un endpoint serveur)
+                </label>
                 <button type="submit"><i class="fas fa-calculator"></i> Générer le Plan</button>
             </form>
             <div id="simulationResult"></div>
+            <!-- Ajoute aussi un bouton d'export PDF simple -->
+            <button id="exportPlanBtn" style="margin-top:10px;display:none;"><i class="fas fa-file-pdf"></i> Exporter Plan (PDF)</button>
         </div>
     </div>
     <footer>
-        <p>&copy; 2023 Startup Planner. Tous droits réservés. | <a href="#" id="aboutLink">À propos</a> | <a href="#" id="contactLink">Contact</a></p>
+        <p>&copy; 2025 Startup Planner. Tous droits réservés. | <a href="#" id="aboutLink">À propos</a> | <a href="#" id="contactLink">Contact</a></p>
     </footer>
     <script src="script.js"></script>
 </body>

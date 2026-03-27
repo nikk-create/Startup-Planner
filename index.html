@@ -1,77 +1,301 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Startup Planner</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Startup Planner</h1>
-        <p class="site-description">Startup Planner est un outil complet pour gérer vos projets d'entrepreneuriat et simuler des plans d'affaires. Organisez vos idées, suivez leur progression et utilisez notre simulateur pour évaluer la viabilité de vos projets.</p>
-        <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('projects')">Gestion Projets</button>
-            <button class="tab-btn" onclick="showTab('simulator')">Simulateur</button>
-            <button id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> Mode Sombre</button>
+
+  <!-- Background animated blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon"><i class="fas fa-rocket"></i></span>
+        <span class="brand-name">Startup<br>Planner</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="projects">
+          <i class="fas fa-folder-open"></i>
+          <span>Mes Projets</span>
+        </button>
+        <button class="nav-item" data-tab="simulator">
+          <i class="fas fa-brain"></i>
+          <span>Simulateur IA</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <i class="fas fa-history"></i>
+          <span>Historique</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="themeIcon"></i>
+          <span id="themeLabel">Mode Sombre</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <span class="date-badge" id="currentDate"></span>
+        </div>
+      </header>
+
+      <!-- ===== DASHBOARD TAB ===== -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="page-header">
+          <h1>Tableau de bord</h1>
+          <p>Vue d'ensemble de tes projets entrepreneuriaux</p>
         </div>
 
-        <div id="projects-tab" class="tab-content">
-            <form id="projectForm">
-                <input type="text" id="projectName" placeholder="Nom du projet" required>
-                <textarea id="projectDesc" placeholder="Description du projet" required></textarea>
-                <select id="projectCategory" required>
-                    <option value="Idée">Idée</option>
-                    <option value="En développement">En développement</option>
-                    <option value="Lancé">Lancé</option>
-                </select>
-                <button type="submit"><i class="fas fa-plus"></i> Ajouter Projet</button>
-            </form>
-            <div class="search-export">
-                <input type="text" id="searchInput" placeholder="Rechercher un projet...">
-                <button id="exportBtn"><i class="fas fa-download"></i> Exporter en JSON</button>
+        <div class="stats-grid">
+          <div class="stat-card" style="--accent:#f97316">
+            <div class="stat-icon"><i class="fas fa-folder"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Projets total</div>
             </div>
-            <div id="projectList"></div>
+          </div>
+          <div class="stat-card" style="--accent:#8b5cf6">
+            <div class="stat-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="statIdea">0</div>
+              <div class="stat-label">Idées</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#06b6d4">
+            <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="statDev">0</div>
+              <div class="stat-label">En développement</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#10b981">
+            <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="statLaunched">0</div>
+              <div class="stat-label">Lancés</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#f43f5e">
+            <div class="stat-icon"><i class="fas fa-robot"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="statSims">0</div>
+              <div class="stat-label">Plans IA générés</div>
+            </div>
+          </div>
         </div>
 
-        <div id="simulator-tab" class="tab-content" style="display: none;">
-            <h2>Simulateur de Projet d'Entrepreneuriat</h2>
-            <form id="simulatorForm">
-                <input type="text" id="simulatorProjectName" placeholder="Nom du projet (optionnel)">
-                <select id="domainSelect" required>
-                    <option value="">Choisir un domaine</option>
-                    <option value="Mode">Mode</option>
-                    <option value="Cosmétique">Cosmétique</option>
-                    <option value="Food">Food</option>
-                    <option value="Services">Services</option>
-                    <option value="Littérature / Art">Littérature / Art</option>
-                    <option value="Tech simple">Tech simple</option>
-                    <option value="Commerce">Commerce</option>
-                </select>
-                <input type="number" id="capitalInput" placeholder="Capital de départ (FCFA)" min="0" required>
-                <input type="number" id="durationInput" placeholder="Durée du projet (mois)" min="1" required>
-                <select id="objectiveSelect" required>
-                    <option value="">Type d'objectif</option>
-                    <option value="rentable">Rentable</option>
-                    <option value="visibilité">Visibilité</option>
-                    <option value="lancement">Lancement</option>
-                    <option value="test">Test</option>
-                </select>
-                <!-- Toggle pour utiliser l'IA (ajoute ceci avant le bouton de génération) -->
-                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;">
-                  <input type="checkbox" id="useAiCheckbox"> Utiliser l'IA pour un plan avancé (nécessite un endpoint serveur)
-                </label>
-                <button type="submit"><i class="fas fa-calculator"></i> Générer le Plan</button>
-            </form>
-            <div id="simulationResult"></div>
-            <!-- Ajoute aussi un bouton d'export PDF simple -->
-            <button id="exportPlanBtn" style="margin-top:10px;display:none;"><i class="fas fa-file-pdf"></i> Exporter Plan (PDF)</button>
+        <!-- Recent Projects -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>Projets récents</h2>
+            <button class="btn-ghost" onclick="switchTab('projects')">Voir tout <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div id="recentProjectsList" class="recent-list"></div>
         </div>
-    </div>
-    <footer>
-        <p>&copy; 2025 Startup Planner. Tous droits réservés. | <a href="#" id="aboutLink">À propos</a> | <a href="#" id="contactLink">Contact</a></p>
-    </footer>
-    <script src="script.js"></script>
+
+        <!-- Quick Simulator Shortcut -->
+        <div class="cta-block">
+          <div class="cta-content">
+            <h3><i class="fas fa-brain"></i> Simulateur IA</h3>
+            <p>Génère un business plan complet et personnalisé en quelques secondes grâce à l'intelligence artificielle.</p>
+            <button class="btn-primary" onclick="switchTab('simulator')">Lancer une simulation <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div class="cta-decoration">
+            <div class="cta-orb"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS TAB ===== -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="page-header">
+          <h1>Mes Projets</h1>
+          <p>Organisez et suivez vos projets entrepreneuriaux</p>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div class="card form-card" id="projectFormCard">
+          <div class="card-header">
+            <h2 id="formTitle"><i class="fas fa-plus-circle"></i> Nouveau projet</h2>
+          </div>
+          <form id="projectForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nom du projet *</label>
+                <input type="text" id="projectName" placeholder="Ex: Ma boutique Mode" required>
+              </div>
+              <div class="form-group">
+                <label>Statut *</label>
+                <select id="projectCategory" required>
+                  <option value="Idée">💡 Idée</option>
+                  <option value="En développement">🔧 En développement</option>
+                  <option value="Lancé">🚀 Lancé</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description *</label>
+              <textarea id="projectDesc" placeholder="Décrivez votre projet en quelques mots…" required rows="3"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="projectSubmitBtn">
+                <i class="fas fa-plus"></i> Ajouter le projet
+              </button>
+              <button type="button" class="btn-ghost" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search + Export -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Rechercher un projet…">
+          </div>
+          <div class="toolbar-right">
+            <select id="filterCategory" onchange="renderProjects()">
+              <option value="">Tous les statuts</option>
+              <option value="Idée">Idées</option>
+              <option value="En développement">En développement</option>
+              <option value="Lancé">Lancés</option>
+            </select>
+            <button class="btn-outline" onclick="exportProjects()"><i class="fas fa-download"></i> Export JSON</button>
+            <label class="btn-outline" style="cursor:pointer">
+              <i class="fas fa-upload"></i> Import JSON
+              <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProjects(event)">
+            </label>
+          </div>
+        </div>
+
+        <div id="projectList" class="projects-grid"></div>
+        <div id="emptyState" class="empty-state" style="display:none">
+          <i class="fas fa-folder-open"></i>
+          <p>Aucun projet trouvé</p>
+        </div>
+      </section>
+
+      <!-- ===== SIMULATOR TAB ===== -->
+      <section class="tab-panel" id="tab-simulator">
+        <div class="page-header">
+          <h1>Simulateur IA <span class="badge-ai">Powered by Claude</span></h1>
+          <p>Génère un business plan complet et personnalisé pour ton projet</p>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- Form -->
+          <div class="card sim-form-card">
+            <form id="simulatorForm" novalidate>
+              <div class="form-group">
+                <label>Nom du projet (optionnel)</label>
+                <input type="text" id="simulatorProjectName" placeholder="Ex: Jus Mama Africa">
+              </div>
+              <div class="form-group">
+                <label>Domaine d'activité *</label>
+                <select id="domainSelect" required>
+                  <option value="">— Choisir un domaine —</option>
+                  <option value="Mode">👗 Mode</option>
+                  <option value="Cosmétique">💄 Cosmétique</option>
+                  <option value="Food">🍽️ Food & Boissons</option>
+                  <option value="Services">🛠️ Services</option>
+                  <option value="Littérature / Art">🎨 Littérature / Art</option>
+                  <option value="Tech simple">💻 Tech simple</option>
+                  <option value="Commerce">🛒 Commerce</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Capital de départ (FCFA) *</label>
+                  <input type="number" id="capitalInput" placeholder="Ex: 150000" min="1000" required>
+                </div>
+                <div class="form-group">
+                  <label>Durée du projet (mois) *</label>
+                  <input type="number" id="durationInput" placeholder="Ex: 6" min="1" max="36" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Type d'objectif *</label>
+                <div class="objective-grid" id="objectiveGrid">
+                  <button type="button" class="obj-btn" data-value="rentable"><i class="fas fa-coins"></i> Rentable</button>
+                  <button type="button" class="obj-btn" data-value="visibilité"><i class="fas fa-eye"></i> Visibilité</button>
+                  <button type="button" class="obj-btn" data-value="lancement"><i class="fas fa-rocket"></i> Lancement</button>
+                  <button type="button" class="obj-btn" data-value="test"><i class="fas fa-flask"></i> Test marché</button>
+                </div>
+                <input type="hidden" id="objectiveSelect" required>
+              </div>
+              <div class="form-group">
+                <label>Contexte ou notes supplémentaires (optionnel)</label>
+                <textarea id="extraNotes" placeholder="Ex: Je cible les étudiants de l'UAC, budget marketing serré…" rows="2"></textarea>
+              </div>
+              <button type="submit" class="btn-primary btn-full" id="simSubmitBtn">
+                <i class="fas fa-brain"></i> Générer le plan IA
+              </button>
+            </form>
+          </div>
+
+          <!-- Result -->
+          <div class="sim-result-area">
+            <div id="simPlaceholder" class="sim-placeholder">
+              <div class="sim-placeholder-icon"><i class="fas fa-brain"></i></div>
+              <h3>Prêt à simuler</h3>
+              <p>Remplis le formulaire et clique sur « Générer » pour obtenir ton plan personnalisé.</p>
+            </div>
+            <div id="simulationResult" style="display:none"></div>
+            <div class="sim-result-actions" id="simActions" style="display:none">
+              <button class="btn-primary" onclick="exportPlanPrint()"><i class="fas fa-print"></i> Imprimer / PDF</button>
+              <button class="btn-outline" onclick="saveSimToHistory()"><i class="fas fa-save"></i> Sauvegarder</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== HISTORY TAB ===== -->
+      <section class="tab-panel" id="tab-history">
+        <div class="page-header">
+          <h1>Historique des simulations</h1>
+          <p>Retrouve tous tes plans générés</p>
+        </div>
+        <div id="historyList" class="history-list"></div>
+        <div id="historyEmpty" class="empty-state" style="display:none">
+          <i class="fas fa-history"></i>
+          <p>Aucune simulation sauvegardée</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
